@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الدرس 1 - ما هو الإنترنت؟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lessons{max-width:760px;margin:auto;padding:16px}
+    .lesson{padding:clamp(1.2rem,4vw,2rem);border:1px solid rgba(34,211,238,.42);box-shadow:0 12px 30px rgba(0,0,0,.18);line-height:1.9}
+    .lesson h2{color:var(--accent);padding-bottom:.8rem;margin-bottom:1rem;border-bottom:1px solid rgba(148,163,184,.35)}
+    .lesson h3{margin-top:1.35rem;margin-bottom:.45rem}
+    .lesson p{margin-bottom:.8rem}.lesson ul,.lesson ol{margin:.35rem 1.35rem .9rem 0;padding-right:.55rem}.lesson li{margin-bottom:.45rem}
+    .lesson details{margin-top:1.2rem;padding:.8rem 1rem;background:rgba(11,27,58,.55);border-radius:10px}
+    .lesson summary{cursor:pointer;color:var(--accent);font-weight:700}
+    .lesson-navigation{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.5rem}
+    .lesson-progress-status{width:100%;padding:.7rem 1rem;border-radius:10px;background:rgba(34,211,238,.1);color:var(--accent)}
+    .lesson-navigation .locked{opacity:.55;cursor:not-allowed}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia"><defs><clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath><path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><g id="mail"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/><path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/></g></defs><g transform="translate(50 50) scale(0.86) translate(-50 -50)"><circle cx="50" cy="50" r="28" fill="#2563EB"/><g clip-path="url(#globeClip)"><path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/><g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35"><ellipse cx="50" cy="50" rx="13" ry="28"/><path d="M50,22 V78 M22,50 H78"/></g></g><circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/></g><g><use href="#mail"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g></svg>EduMedia</a>
+  <nav><a href="index.html">الرئيسية</a><a href="learn.html" class="active">تعلّم</a><a href="lab.html">المختبر</a><a href="media.html">وسائط</a><a href="quiz.html">اختبار</a></nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+<main class="lessons">
+  <article class="card lesson">
+    <h2>1. ما هو الإنترنت؟</h2>
+    <p><b>ببساطة:</b> الإنترنت شبكة ضخمة تربط الأجهزة في العالم، مثل طرق تربط المدن.</p>
+    <h3>كيف تتكون الشبكة؟</h3>
+    <ul><li><b>الشبكة المحلية (LAN):</b> تربط أجهزة مكان صغير مثل البيت أو المدرسة عبر Wi-Fi أو كابل Ethernet.</li><li><b>الشبكة الواسعة (WAN):</b> تربط شبكات مختلفة في مدن أو دول، وقد تمر عبر مزوّدي خدمة الإنترنت.</li><li><b>مزوّد خدمة الإنترنت (ISP):</b> يوفّر لك نقطة اتصال بالعالم ويؤمّن لك عنوانًا عامًا مؤقتًا أو دائمًا.</li><li><b>وسائط النقل:</b> تنتقل البيانات عبر أسلاك نحاسية، وألياف ضوئية، وموجات لاسلكية، وكابلات تحت البحر.</li></ul>
+    <h3>الإنترنت ليس الويب</h3><p>الإنترنت هو البنية التي تنقل البيانات. أما الويب فهو خدمة تعمل فوقها، مثل البريد الإلكتروني والمحادثات والألعاب.</p>
+    <h3>مثال تطبيقي</h3><p>عندما تفتح صفحة من هاتفك، يخرج الطلب من هاتفك إلى راوتر البيت، ثم إلى مزوّد الخدمة، ثم عبر عدة شبكات حتى يصل إلى سيرفر الموقع.</p>
+    <details><summary>للمتعمّقين</summary><p>الإنترنت «شبكة الشبكات» ولا يملكه طرف واحد. تتفق الشبكات على بروتوكولات مشتركة، وأهمها TCP/IP، لتتمكن من تبادل البيانات.</p></details>
+  </article>
+  <div class="lesson-navigation"><a class="btn" href="learn.html">كل الدروس</a><a class="btn" href="lesson-2.html">الدرس التالي</a></div>
+</main>
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+<audio id="bg" src="audio/ambient.mp3" loop></audio><script src="main.js"></script>
+</body>
+</html>

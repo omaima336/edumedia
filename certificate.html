@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduMedia - الشهادة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .certificate-page{max-width:900px;margin:auto;padding:16px}
+    .certificate-controls,.certificate-lock{margin-bottom:1.2rem;padding:1.2rem}
+    .certificate-controls input{font-family:'Cairo',sans-serif;font-size:1rem;width:100%;padding:.75rem;border-radius:10px;border:1px solid var(--muted);margin:.5rem 0}
+    .certificate-controls button{font-family:'Cairo',sans-serif}
+    .certificate-preview{position:relative;background:#f8fafc;color:#0b1b3a;border:12px solid #22D3EE;padding:clamp(1.5rem,5vw,3.5rem);text-align:center;box-shadow:0 20px 55px rgba(0,0,0,.28)}
+    .certificate-preview::before{content:'';position:absolute;inset:22px;border:2px solid #F97316;pointer-events:none}
+    .certificate-preview h1{font-size:clamp(2rem,6vw,4rem);color:#0b1b3a;margin:.8rem 0}
+    .certificate-preview h2{font-size:clamp(1.4rem,4vw,2.4rem);color:#2563EB;margin:.7rem 0}
+    .certificate-preview p{font-size:1.1rem;margin:.55rem 0}
+    .certificate-name{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:700;color:#F97316;margin:.8rem 0}
+    .certificate-average{font-size:2.2rem;font-weight:700;color:#2563EB}
+    .certificate-logo{width:90px;height:90px}
+    .certificate-status{color:var(--muted);margin-top:.7rem}
+    @media print{
+      body{background:#fff}
+      header,.certificate-controls,.certificate-lock,footer{display:none!important}
+      .certificate-page{max-width:none;padding:0}
+      .certificate-preview{box-shadow:none;border-width:10px;min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia"><defs><clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath><path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><g id="mail"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/><path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/></g></defs><g transform="translate(50 50) scale(0.86) translate(-50 -50)"><circle cx="50" cy="50" r="28" fill="#2563EB"/><g clip-path="url(#globeClip)"><path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/><g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35"><ellipse cx="50" cy="50" rx="13" ry="28"/><path d="M50,22 V78 M22,50 H78"/></g></g><circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/></g><g><use href="#mail"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g></svg>
+    EduMedia
+  </a>
+  <nav><a href="index.html">الرئيسية</a><a href="learn.html">تعلّم</a><a href="lab.html">المختبر</a><a href="media.html">وسائط</a><a href="quiz.html">اختبار</a></nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+
+<main class="certificate-page">
+  <section class="card certificate-lock" id="certificate-lock">
+    <h1>الشهادة غير متاحة بعد</h1>
+    <p id="certificate-lock-message">يجب إكمال اختبارات الدروس الثمانية والحصول على معدل لا يقل عن 50%.</p>
+    <a class="btn" href="quiz.html">العودة إلى الاختبارات</a>
+  </section>
+
+  <section class="card certificate-controls" id="certificate-controls" hidden>
+    <h2>إنشاء الشهادة</h2>
+    <label for="certificate-name-input">اسم المتعلّم:</label>
+    <input id="certificate-name-input" type="text" maxlength="60" placeholder="اكتب اسمك هنا">
+    <button class="btn" id="print-certificate" type="button">طباعة / حفظ PDF</button>
+    <p class="certificate-status" id="certificate-status"></p>
+  </section>
+
+  <section class="certificate-preview" id="certificate-preview" hidden>
+    <svg viewBox="0 0 100 100" class="certificate-logo" aria-label="شعار EduMedia"><circle cx="50" cy="50" r="28" fill="#2563EB"/><circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/></svg>
+    <h1>شهادة إتمام</h1>
+    <p>تشهد منصة EduMedia بأن المتعلّم</p>
+    <div class="certificate-name" id="certificate-name-display">اسم المتعلّم</div>
+    <p>أتم بنجاح دروس رحلة البيانات والاختبارات المرتبطة بها.</p>
+    <h2>المعدل العام: <span class="certificate-average" id="certificate-average">0%</span></h2>
+    <p id="certificate-lessons">نتائج الدروس الثمانية مكتملة.</p>
+    <p>تاريخ الإصدار: <span id="certificate-date"></span></p>
+  </section>
+</main>
+
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+<script src="main.js"></script>
+<script src="certificate.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduMedia - المختبر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lab{max-width:900px;margin:auto;padding:16px}
+    .lab-intro,.experiment{margin-bottom:1.5rem;padding:clamp(1.2rem,4vw,2rem);border:1px solid rgba(34,211,238,.42);line-height:1.9}
+    .experiment h2{color:var(--accent);margin-bottom:.6rem}
+    .experiment h3{margin:.8rem 0 .35rem}
+    .experiment button,.experiment select,.experiment input{font-family:'Cairo',sans-serif;font-size:1rem;border-radius:8px;padding:.55rem .8rem}
+    .experiment button{background:var(--action);color:#fff;border:0;cursor:pointer;margin:.25rem}
+    .experiment select,.experiment input{border:1px solid var(--muted);background:#fff;color:#0B1B3A;margin:.25rem}
+    .result{margin-top:1rem;padding:.8rem 1rem;background:rgba(11,27,58,.65);border-right:4px solid var(--accent);min-height:48px}
+    .packet-list{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+    .packet-list span{background:var(--accent);color:#0B1B3A;padding:.35rem .65rem;border-radius:8px;font-weight:700}
+    .experiment-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .experiment-nav a{background:var(--card);padding:.45rem .75rem;border-radius:8px;text-decoration:none}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia"><defs><clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath><path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><g id="mail"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/><path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/></g></defs><g transform="translate(50 50) scale(0.86) translate(-50 -50)"><circle cx="50" cy="50" r="28" fill="#2563EB"/><g clip-path="url(#globeClip)"><path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/><g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35"><ellipse cx="50" cy="50" rx="13" ry="28"/><path d="M50,22 V78 M22,50 H78"/></g></g><circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/></g><g><use href="#mail"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g></svg>
+    EduMedia
+  </a>
+  <nav><a href="index.html">الرئيسية</a><a href="learn.html">تعلّم</a><a href="lab.html" class="active">المختبر</a><a href="media.html">وسائط</a><a href="quiz.html">اختبار</a></nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+
+<main class="lab">
+  <section class="card lab-intro">
+    <h1>مختبر رحلة البيانات</h1>
+    <p>جرّب كل مفهوم من الدروس بنفسك. اختر الإجابة أو أدخل بيانات، ثم اضغط على زر التجربة.</p>
+  </section>
+  <nav class="experiment-nav" aria-label="تجارب الدروس">
+    <a href="#experiment-1">1. الإنترنت</a><a href="#experiment-2">2. الحزم</a><a href="#experiment-3">3. العناوين</a><a href="#experiment-4">4. أجهزة الشبكة</a>
+    <a href="#experiment-5">5. DNS</a><a href="#experiment-6">6. TCP/UDP</a><a href="#experiment-7">7. HTTP</a><a href="#experiment-8">8. الأمان</a>
+  </nav>
+
+  <section class="card experiment" id="experiment-1">
+    <h2>تجربة 1: ابنِ شبكة</h2>
+    <p>اختر نوع الاتصال لمعرفة أين تُستعمل الشبكة وما الذي يربطها.</p>
+    <button data-network="lan">شبكة منزلية LAN</button><button data-network="wan">شبكة واسعة WAN</button><button data-network="isp">مزوّد خدمة ISP</button>
+    <div class="result" id="network-result">اختر نوعًا من الأزرار.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-2">
+    <h2>تجربة 2: قسّم الرسالة إلى حزم</h2>
+    <p>اكتب رسالة قصيرة، واختر عدد الأحرف في كل حزمة.</p>
+    <input id="message-input" type="text" value="رسالة عبر الإنترنت" aria-label="الرسالة">
+    <select id="packet-size" aria-label="حجم الحزمة"><option value="3">3 أحرف</option><option value="5">5 أحرف</option><option value="8">8 أحرف</option></select>
+    <button id="split-packets">قسّم الرسالة</button>
+    <div class="packet-list" id="packet-list"></div>
+  </section>
+
+  <section class="card experiment" id="experiment-3">
+    <h2>تجربة 3: اختر نوع العنوان</h2>
+    <p>اختر المعلومة المطلوبة، وشاهد العنوان المناسب لها.</p>
+    <button data-address="ip">عنوان IP</button><button data-address="mac">عنوان MAC</button><button data-address="port">رقم المنفذ</button>
+    <div class="result" id="address-result">اختر نوع العنوان.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-4">
+    <h2>تجربة 4: ما دور الجهاز؟</h2>
+    <p>اضغط على اسم الجهاز لتعرف ماذا يفعل داخل الرحلة.</p>
+    <button data-device="modem">المودم</button><button data-device="router">الراوتر</button><button data-device="switch">المبدّل</button><button data-device="dhcp">DHCP</button>
+    <div class="result" id="device-result">اختر جهازًا.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-5">
+    <h2>تجربة 5: حلّل اسم الموقع</h2>
+    <p>اكتب اسمًا، وسيعرض المختبر عنوان IP تجريبيًا لتوضيح عمل DNS.</p>
+    <input id="domain-input" type="text" value="example.com" aria-label="اسم الموقع">
+    <button id="resolve-domain">ابحث عبر DNS</button>
+    <div class="result" id="dns-result">اضغط على زر البحث.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-6">
+    <h2>تجربة 6: TCP أم UDP؟</h2>
+    <p>اختر نوع الخدمة، واعرف البروتوكول الأنسب لها.</p>
+    <button data-service="page">فتح صفحة ويب</button><button data-service="call">مكالمة مباشرة</button><button data-service="file">تنزيل ملف</button><button data-service="game">لعبة أونلاين</button>
+    <div class="result" id="protocol-result">اختر خدمة.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-7">
+    <h2>تجربة 7: أرسل طلب HTTP</h2>
+    <p>اختر نوع الطلب ورمز الحالة، وشاهد النتيجة المتوقعة.</p>
+    <select id="http-method"><option>GET</option><option>POST</option><option>DELETE</option></select>
+    <select id="http-status"><option value="200">200 نجاح</option><option value="404">404 غير موجود</option><option value="500">500 خطأ سيرفر</option></select>
+    <button id="send-http">أرسل الطلب</button>
+    <div class="result" id="http-result">اختر الخيارات ثم أرسل الطلب.</div>
+  </section>
+
+  <section class="card experiment" id="experiment-8">
+    <h2>تجربة 8: هل الرابط آمن؟</h2>
+    <p>اختر الرابط الذي يظهرك في رسالة، ثم اكتشف ما إذا كان آمنًا.</p>
+    <button data-link="safe">https://example.com/login</button><button data-link="risky">https://example-security.com/login</button><button data-link="short">bit.ly/free-prize</button>
+    <div class="result" id="security-result">اختر رابطًا.</div>
+  </section>
+
+  <a class="btn" href="learn.html">العودة إلى الدروس</a>
+</main>
+
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+<audio id="bg" src="audio/ambient.mp3" loop></audio>
+<script src="main.js"></script>
+<script>
+const networkDescriptions = {
+  lan:'LAN تربط أجهزة صغيرة في مكان واحد مثل البيت أو المدرسة.',
+  wan:'WAN تربط شبكات بعيدة في مدن أو دول مختلفة.',
+  isp:'ISP يوصل شبكتك بالعالم ويمنحك الوصول إلى الإنترنت.'
+};
+document.querySelectorAll('[data-network]').forEach(button => button.onclick = () => {
+  document.getElementById('network-result').textContent = networkDescriptions[button.dataset.network];
+});
+
+document.getElementById('split-packets').onclick = () => {
+  const message = document.getElementById('message-input').value.trim();
+  const size = Number(document.getElementById('packet-size').value);
+  const list = document.getElementById('packet-list');
+  list.replaceChildren();
+  if (!message) {
+    list.textContent = 'اكتب رسالة أولًا.';
+    return;
+  }
+  Array.from(message).reduce((pieces, char, index) => {
+    const pieceIndex = Math.floor(index / size);
+    pieces[pieceIndex] = (pieces[pieceIndex] || '') + char;
+    return pieces;
+  }, []).forEach((piece, index) => {
+    const item = document.createElement('span');
+    item.textContent = `حزمة ${index + 1}: ${piece}`;
+    list.appendChild(item);
+  });
+};
+
+const addressDescriptions = {
+  ip:'عنوان IP يحدد الجهاز في الشبكة، مثل 192.168.1.10.',
+  mac:'عنوان MAC يحدد بطاقة الشبكة داخل الشبكة المحلية.',
+  port:'رقم المنفذ يحدد التطبيق، مثل 443 لمواقع HTTPS.'
+};
+document.querySelectorAll('[data-address]').forEach(button => button.onclick = () => {
+  document.getElementById('address-result').textContent = addressDescriptions[button.dataset.address];
+});
+
+const deviceDescriptions = {
+  modem:'المودم يحوّل الإشارة بين مزوّد الخدمة وشبكة البيت.',
+  router:'الراوتر يختار طريق الحزمة بحسب عنوان IP الوجهة.',
+  switch:'المبدّل يوصل الأجهزة داخل الشبكة المحلية باستخدام عنوان MAC.',
+  dhcp:'DHCP يعطي الأجهزة عناوين IP وإعدادات الشبكة تلقائيًا.'
+};
+document.querySelectorAll('[data-device]').forEach(button => button.onclick = () => {
+  document.getElementById('device-result').textContent = deviceDescriptions[button.dataset.device];
+});
+
+document.getElementById('resolve-domain').onclick = () => {
+  const domain = document.getElementById('domain-input').value.trim();
+  document.getElementById('dns-result').textContent = domain
+    ? `DNS يحوّل "${domain}" إلى عنوان IP تجريبي: 203.0.113.${domain.length % 250}.`
+    : 'اكتب اسم موقع أولًا.';
+};
+
+const protocolDescriptions = {
+  page:'TCP مناسب لصفحات الويب لأنه يضمن وصول البيانات وترتيبها.',
+  call:'UDP مناسب للمكالمات لأنه يفضّل السرعة على تأكيد كل قطعة.',
+  file:'TCP مناسب لتنزيل الملفات حتى تصل جميع البيانات كاملة.',
+  game:'UDP شائع في الألعاب لتقليل التأخير، ويستطيع التطبيق تعويض فقد بعض البيانات.'
+};
+document.querySelectorAll('[data-service]').forEach(button => button.onclick = () => {
+  document.getElementById('protocol-result').textContent = protocolDescriptions[button.dataset.service];
+});
+
+document.getElementById('send-http').onclick = () => {
+  const method = document.getElementById('http-method').value;
+  const status = document.getElementById('http-status').value;
+  const results = {
+    '200':'نجاح: السيرفر استقبل الطلب وأرجع المحتوى.',
+    '404':'غير موجود: السيرفر لم يجد المورد المطلوب.',
+    '500':'خطأ داخلي: حدثت مشكلة في السيرفر.'
+  };
+  document.getElementById('http-result').textContent = `طلب ${method} — ${status}: ${results[status]}`;
+};
+
+const securityDescriptions = {
+  safe:'آمن نسبيًا: الاسم واضح، لكن يجب دائمًا التحقق من صحة الموقع.',
+  risky:'مشبوه: الاسم يشبه جهة معروفة، لكنه نطاق مختلف وقد يكون تصيّدًا.',
+  short:'خطير محتملًا: رابط مختصر يخفي الوجهة الحقيقية، لذا لا تفتحه دون التحقق.'
+};
+document.querySelectorAll('[data-link]').forEach(button => button.onclick = () => {
+  document.getElementById('security-result').textContent = securityDescriptions[button.dataset.link];
+});
+</script>
+</body>
+</html>

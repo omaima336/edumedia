@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduMedia - الدروس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lessons{max-width:760px;margin:auto;padding:16px}
+    .lesson-list{display:grid;gap:1rem;margin-top:1.5rem}
+    .lesson-link{display:block;padding:1.2rem;text-decoration:none;color:var(--text);border:1px solid rgba(34,211,238,.42);transition:.2s}
+    .lesson-link:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .lesson-link strong{display:block;color:var(--accent);font-size:1.15rem;margin-bottom:.25rem}
+    .lesson-progress-badge{display:inline-block;margin-top:.55rem;padding:.15rem .65rem;border-radius:20px;background:rgba(34,211,238,.12);color:var(--accent);font-size:.85rem}
+    .lesson-link.locked{opacity:.58;cursor:not-allowed}
+    .lesson-link.locked:hover{transform:none;border-color:rgba(34,211,238,.42)}
+    .progress-message{margin-bottom:1.2rem;padding:.85rem 1rem;border-radius:10px;background:rgba(249,115,22,.14);border-right:4px solid var(--action)}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia">
+      <defs>
+        <clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath>
+        <path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/>
+        <g id="mail"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/><path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/></g>
+      </defs>
+      <g transform="translate(50 50) scale(0.86) translate(-50 -50)">
+        <circle cx="50" cy="50" r="28" fill="#2563EB"/>
+        <g clip-path="url(#globeClip)">
+          <path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/>
+          <g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35"><ellipse cx="50" cy="50" rx="13" ry="28"/><path d="M50,22 V78 M22,50 H78"/></g>
+        </g>
+        <circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/>
+      </g>
+      <g><use href="#mail"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g>
+    </svg>
+    EduMedia
+  </a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="learn.html" class="active">تعلّم</a>
+    <a href="lab.html">المختبر</a>
+    <a href="media.html">وسائط</a>
+    <a href="quiz.html">اختبار</a>
+  </nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+
+<main class="lessons">
+  <h1>دروس رحلة البيانات</h1>
+  <p>اختر الدرس الذي تريد قراءته. كل درس يفتح في صفحة مستقلة.</p>
+  <div class="lesson-list">
+    <a class="card lesson-link" href="lesson-1.html"><strong>الدرس 1: ما هو الإنترنت؟</strong>تعرف على الشبكات، ومزوّد الخدمة، وأنواع وسائل النقل.</a>
+    <a class="card lesson-link" href="lesson-2.html"><strong>الدرس 2: الحزم</strong>فهم كيف تتقسّم الرسالة وتنتقل وتُجمع مرة أخرى.</a>
+    <a class="card lesson-link" href="lesson-3.html"><strong>الدرس 3: العناوين</strong>الفرق بين IP وMAC ورقم المنفذ، وIPv4 وIPv6.</a>
+    <a class="card lesson-link" href="lesson-4.html"><strong>الدرس 4: أجهزة الشبكة</strong>دور المودم والراوتر والمبدّل وخدمة DHCP.</a>
+    <a class="card lesson-link" href="lesson-5.html"><strong>الدرس 5: DNS</strong>كيف يحوّل DNS اسم الموقع إلى عنوان IP.</a>
+    <a class="card lesson-link" href="lesson-6.html"><strong>الدرس 6: TCP وUDP</strong>الفرق بين النقل الموثوق والسريع، ومتى يُستعمل كل واحد.</a>
+    <a class="card lesson-link" href="lesson-7.html"><strong>الدرس 7: السيرفر وHTTP</strong>كيف يطلب المتصفح الصفحة ويستقبل الرد.</a>
+    <a class="card lesson-link" href="lesson-8.html"><strong>الدرس 8: الأمان</strong>HTTPS، كلمات السر، والتحقق بخطوتين والتصيّد.</a>
+  </div>
+</main>
+
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+<audio id="bg" src="audio/ambient.mp3" loop></audio>
+<script src="main.js"></script>
+</body>
+</html>

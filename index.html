@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduMedia - رحلة حزمة بيانات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <!-- الشعار: كرة أرضية تدور حولها رسالة -->
+    <svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia">
+      <defs>
+        <clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath>
+        <!-- المدار (غير مرئي) -->
+        <path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/>
+        <!-- شكل الرسالة -->
+        <g id="mail">
+          <rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/>
+          <path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+      </defs>
+
+      <!-- الكرة الأرضية -->
+      <g transform="translate(50 50) scale(0.86) translate(-50 -50)">
+      <circle cx="50" cy="50" r="28" fill="#2563EB"/>
+      <g clip-path="url(#globeClip)">
+        <path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/>
+        <g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35">
+          <ellipse cx="50" cy="50" rx="13" ry="28"/>
+          <path d="M50,22 V78 M22,50 H78"/>
+        </g>
+      </g>
+      <circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/>
+
+      </g>
+
+      <!-- الرسالة تدور في دائرة حول الأرض -->
+      <g>
+        <use href="#mail"/>
+        <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion>
+      </g>
+    </svg>
+    EduMedia
+  </a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="learn.html">تعلّم</a>
+    <a href="lab.html">المختبر</a>
+    <a href="media.html">وسائط</a>
+    <a href="quiz.html">اختبار</a>
+  </nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>كيف تسافر رسالتك عبر الإنترنت؟</h1>
+    <p>كل رسالة تتحول إلى حزم صغيرة تمر عبر أجهزة كثيرة قبل أن تصل. تعال نتبع رحلتها خطوة بخطوة.</p>
+    <a class="btn" href="learn.html">ابدأ الرحلة</a>
+
+    <!-- رسم الرحلة: حاسوب - راوتر - DNS - سيرفر -->
+    <svg class="route" viewBox="0 0 660 180" aria-label="مسار الحزمة">
+      <path d="M90,120 L250,50 L410,120 L570,50" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+      <g class="node"><circle cx="90" cy="120" r="26" fill="#14284f" stroke="#22D3EE"/><text x="90" y="165">Computer</text></g>
+      <g class="node"><circle cx="250" cy="50" r="26" fill="#14284f" stroke="#22D3EE"/><text x="250" y="95">Router</text></g>
+      <g class="node"><circle cx="410" cy="120" r="26" fill="#14284f" stroke="#22D3EE"/><text x="410" y="165">DNS</text></g>
+      <g class="node"><circle cx="570" cy="50" r="26" fill="#14284f" stroke="#22D3EE"/><text x="570" y="95">Server</text></g>
+      <circle class="packet" r="9" fill="#F97316"/>
+    </svg>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h3>تعلّم</h3><p>شرح مبسط لكل جهاز في الرحلة.</p></div>
+    <div class="card"><h3>المختبر</h3><p>اضغط على الأجهزة واكتشف دورها.</p></div>
+    <div class="card"><h3>اختبار</h3><p>اختبر فهمك واجمع الشارات.</p></div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>تواصل معنا</h2>
+    <p>تواصل معنا مباشرة عبر المنصات التالية.</p>
+    <div class="contact-grid">
+      <a class="contact-link" href="https://instagram.com/edumedia" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        <strong>إنستغرام</strong><small>@EduMedia</small>
+      </a>
+      <a class="contact-link" href="https://facebook.com/edumedia" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.6 20v-7h2.35l.35-2.7H13.6V8.55c0-.78.22-1.31 1.35-1.31h1.44V4.82c-.25-.03-1.1-.1-2.1-.1-2.08 0-3.5 1.27-3.5 3.6V10.3H8.42V13H10.8v7z" fill="#0d2145"/></svg>
+        <strong>فيسبوك</strong><small>EduMedia</small>
+      </a>
+      <a class="contact-link" href="https://wa.me/213553627794" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.55L2.5 22l5.58-1.46A9.73 9.73 0 1 0 12 2z" fill="currentColor"/><path d="M8.1 7.1c.2-.45.42-.46.62-.47h.48c.16 0 .42.06.64.48.22.42.75 1.82.82 1.95.07.13.12.28.02.45-.1.17-.15.28-.31.43-.15.15-.32.34-.46.45-.15.13-.31.27-.13.53.18.26.79 1.3 1.7 2.1 1.17 1.03 2.16 1.35 2.47 1.5.31.15.49.13.67-.08.18-.22.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.77.84 2.07.99.31.15.51.22.59.35.08.13.08.74-.17 1.45-.26.71-1.5 1.36-2.06 1.45-.53.09-1.2.13-1.94-.12-.45-.15-1.03-.33-1.77-.65-3.12-1.35-5.15-4.5-5.31-4.71-.15-.21-1.27-1.69-1.27-3.22 0-1.53.8-2.28 1.09-2.59z" fill="#0d2145"/></svg>
+        <strong>واتساب</strong><small>0553 62 77 94</small>
+      </a>
+      <a class="contact-link" href="https://t.me/EduMedia" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M5.2 11.62 18.08 6.7c.59-.22 1.1.14.91.99l-2.2 10.37c-.16.73-.59.91-1.19.57l-3.3-2.43-1.59 1.53c-.18.18-.33.33-.67.33l.24-3.39 6.17-5.57c.27-.24-.06-.38-.42-.14l-7.63 4.8-3.28-1.03c-.71-.22-.72-.71.15-1.05z" fill="#0d2145"/></svg>
+        <strong>تيليغرام</strong><small>@EduMedia</small>
+      </a>
+      <a class="contact-link" href="tel:+213553627794">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z" fill="currentColor"/></svg>
+        <strong>الهاتف</strong><small>0553 62 77 94</small>
+      </a>
+      <a class="contact-link" href="mailto:contact@edumedia.dz">
+        <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="currentColor"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="#0d2145" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>الإيميل</strong><small>contact@edumedia.dz</small>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+
+<audio id="bg" src="audio/ambient.mp3" loop></audio>
+<script src="main.js"></script>
+</body>
+</html>

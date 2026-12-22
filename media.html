@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduMedia - الوسائط المولدة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .media-page{max-width:980px;margin:auto;padding:16px}
+    .media-intro,.media-card{margin-bottom:1.5rem;padding:clamp(1.2rem,4vw,2rem);border:1px solid rgba(34,211,238,.42);line-height:1.9}
+    .media-card h2{color:var(--accent);margin-bottom:.5rem}
+    .media-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    .media-controls button{font-family:'Cairo',sans-serif;font-size:1rem;padding:.65rem 1rem;border:0;border-radius:10px;background:var(--action);color:#fff;cursor:pointer}
+    .media-controls button.secondary{background:var(--card);border:1px solid var(--muted)}
+    .media-status{margin-top:.8rem;color:var(--muted);min-height:30px}
+    .media-canvas{width:100%;max-width:960px;aspect-ratio:16/9;display:block;margin-top:1rem;background:#08152e;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+    .media-card canvas[hidden]{display:none}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 100 100" class="logo" aria-label="شعار EduMedia"><defs><clipPath id="globeClip"><circle cx="50" cy="50" r="28"/></clipPath><path id="orbit" d="M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><g id="mail"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#F97316" stroke-width="2"/><path d="M-8,-5 L0,1 L8,-5" fill="none" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/></g></defs><g transform="translate(50 50) scale(0.86) translate(-50 -50)"><circle cx="50" cy="50" r="28" fill="#2563EB"/><g clip-path="url(#globeClip)"><path fill="#34D399" d="M28,30 Q40,20 49,27 L45,36 L38,38 L40,45 L33,47 L24,42 Z M42,50 Q53,48 56,57 L50,66 L46,77 L42,64 L38,56 Z M58,28 L72,26 L80,42 L70,46 L68,56 L61,48 L55,40 L62,36 Z M66,66 L74,62 L76,70 L68,73 Z"/><g fill="none" stroke="#fff" stroke-width="0.8" opacity="0.35"><ellipse cx="50" cy="50" rx="13" ry="28"/><path d="M50,22 V78 M22,50 H78"/></g></g><circle cx="50" cy="50" r="28" fill="none" stroke="#22D3EE" stroke-width="2"/></g><g><use href="#mail"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></g></svg>
+    EduMedia
+  </a>
+  <nav><a href="index.html">الرئيسية</a><a href="learn.html">تعلّم</a><a href="lab.html">المختبر</a><a href="media.html" class="active">وسائط</a><a href="quiz.html">اختبار</a></nav>
+  <button id="soundBtn" aria-label="تشغيل/إيقاف الصوت">🔇</button>
+</header>
+
+<main class="media-page">
+  <section class="card media-intro">
+    <h1>تسجيلات وفيديوهات الدروس</h1>
+    <p>هذه الوسائط تُولّد داخل المتصفح: يقرأ الصوت نص الدرس بصوت اصطناعي، ويعرض الفيديو رسومًا متحركة من نفس المحتوى. جودة الصوت تعتمد على أصوات الجهاز المتاحة.</p>
+  </section>
+
+  <section class="card media-card" id="lesson-1">
+    <h2>الدرس 1: ما هو الإنترنت؟</h2>
+    <p>تعرّف على الشبكات، ومزوّد الخدمة، ووسائط نقل البيانات.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="1">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="1">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="1" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="1"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-2">
+    <h2>الدرس 2: الحزم</h2><p>تعرف كيف تُقسّم الرسالة إلى حزم وتُجمع مرة أخرى.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="2">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="2">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="2" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="2"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-3">
+    <h2>الدرس 3: العناوين</h2><p>الفرق بين عنوان IP وعنوان MAC ورقم المنفذ.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="3">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="3">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="3" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="3"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-4">
+    <h2>الدرس 4: أجهزة الشبكة</h2><p>دور المودم والراوتر والمبدّل وخدمة DHCP.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="4">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="4">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="4" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="4"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-5">
+    <h2>الدرس 5: DNS</h2><p>كيف يحوّل DNS اسم الموقع إلى عنوان IP.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="5">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="5">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="5" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="5"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-6">
+    <h2>الدرس 6: TCP وUDP</h2><p>الفرق بين النقل الموثوق والسريع ومتى يُستعمل كل واحد.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="6">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="6">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="6" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="6"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-7">
+    <h2>الدرس 7: السيرفر وHTTP</h2><p>كيف يرسل المتصفح طلبًا ويستقبل رد السيرفر.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="7">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="7">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="7" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="7"></div>
+  </section>
+
+  <section class="card media-card" id="lesson-8">
+    <h2>الدرس 8: الأمان</h2><p>HTTPS، كلمات السر، التحقق بخطوتين، والتصيّد.</p>
+    <div class="media-controls"><button data-action="audio" data-lesson="8">تشغيل التسجيل الصوتي</button><button data-action="video" data-lesson="8">تشغيل الفيديو المولد</button><button class="secondary" data-action="stop">إيقاف</button></div>
+    <canvas class="media-canvas" data-canvas="8" width="1920" height="1080" hidden></canvas><div class="media-status" data-status="8"></div>
+  </section>
+</main>
+
+<footer>EduMedia - جميع الحقوق محفوظة</footer>
+<script src="main.js"></script>
+<script src="media.js"></script>
+</body>
+</html>
